@@ -1,5 +1,46 @@
-.icon {
-  width: 64px;
-  vertical-align: top;
-  border: 1px solid salmon;
+/* Reset and base layout so the horizontal line can be positioned reliably */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  background: #fff;
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Full-width horizontal line centered vertically */
+.center-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2px;
+  background: #222;
+  z-index: 999;
+}
+
+/* subtle hairline below for depth (optional) */
+.center-line::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Canvas for drawing player and platforms. It sits above the center-line so the
+   visible line remains the 'ground' but the player is drawn on top. */
+#gameCanvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* let page-level UI still receive pointer events */
+  z-index: 1000; /* above the .center-line (999) */
+  background: transparent;
 }
